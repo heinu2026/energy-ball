@@ -1,0 +1,9 @@
+/* app.wxss */
+page {
+  height: 100%;
+}
+
+.container {
+  min-height: 100vh;
+  box-sizing: border-box;
+}

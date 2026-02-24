@@ -1,0 +1,351 @@
+/* 全局样式 */
+page {
+  height: 100%;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60rpx 40rpx;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 背景星星 */
+.stars {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  width: 4rpx;
+  height: 4rpx;
+  background: #fff;
+  border-radius: 50%;
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.5); }
+}
+
+/* 标题 */
+.title {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 16rpx;
+  z-index: 1;
+  text-shadow: 0 0 20rpx rgba(255, 255, 255, 0.3);
+}
+
+.subtitle {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 60rpx;
+  z-index: 1;
+}
+
+/* 能量球 */
+.energy-ball-wrapper {
+  position: relative;
+  width: 280rpx;
+  height: 280rpx;
+  margin: 40rpx 0;
+  z-index: 1;
+}
+
+.energy-ball {
+  width: 280rpx;
+  height: 280rpx;
+  border-radius: 50%;
+  position: relative;
+  z-index: 2;
+  animation: pulse 3s ease-in-out infinite;
+}
+
+.energy-ball.excellent {
+  background: linear-gradient(135deg, #ffd700 0%, #ffaa00 100%);
+}
+
+.energy-ball.good {
+  background: linear-gradient(135deg, #00d9ff 0%, #00ff88 100%);
+}
+
+.energy-ball.normal {
+  background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+}
+
+.energy-ball.poor {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.energy-ball.active {
+  animation: none;
+  transform: scale(1.1);
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 40rpx rgba(255, 215, 0, 0.4); }
+  50% { transform: scale(1.05); box-shadow: 0 0 80rpx rgba(255, 215, 0, 0.6); }
+}
+
+.energy-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+}
+
+.energy-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 120rpx;
+  height: 120rpx;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  animation: core-pulse 2s ease-in-out infinite;
+}
+
+@keyframes core-pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.9; }
+  50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.6; }
+}
+
+.energy-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 2rpx solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  animation: ring-rotate 10s linear infinite;
+}
+
+.ring-1 {
+  width: 200rpx;
+  height: 200rpx;
+  margin: -100rpx 0 0 -100rpx;
+}
+
+.ring-2 {
+  width: 240rpx;
+  height: 240rpx;
+  margin: -120rpx 0 0 -120rpx;
+  animation-duration: 15s;
+  animation-direction: reverse;
+}
+
+.ring-3 {
+  width: 280rpx;
+  height: 280rpx;
+  margin: -140rpx 0 0 -140rpx;
+  animation-duration: 20s;
+}
+
+@keyframes ring-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.energy-ball-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 320rpx;
+  height: 320rpx;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  filter: blur(40rpx);
+  z-index: 1;
+}
+
+.energy-ball-glow.excellent { background: rgba(255, 215, 0, 0.4); }
+.energy-ball-glow.good { background: rgba(0, 217, 255, 0.4); }
+.energy-ball-glow.normal { background: rgba(255, 107, 157, 0.4); }
+.energy-ball-glow.poor { background: rgba(102, 126, 234, 0.4); }
+
+/* 结果卡片 */
+.result {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 1;
+}
+
+.result-card {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20rpx);
+  border-radius: 24rpx;
+  padding: 40rpx;
+  box-sizing: border-box;
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.result-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 32rpx;
+}
+
+.result-item:last-child {
+  margin-bottom: 0;
+}
+
+.result-label {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 16rpx;
+}
+
+/* 运势进度环 */
+.energy-ring-progress {
+  position: relative;
+  width: 160rpx;
+  height: 160rpx;
+}
+
+.energy-ring-progress svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.progress-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.2);
+  stroke-width: 8;
+}
+
+.progress-value {
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dasharray 1s ease-out;
+}
+
+.progress-value.excellent { stroke: #ffd700; }
+.progress-value.good { stroke: #00ff88; }
+.progress-value.normal { stroke: #ff6b9d; }
+.progress-value.poor { stroke: #667eea; }
+
+.progress-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #fff;
+}
+
+.energy-level-text {
+  font-size: 28rpx;
+  margin-top: 8rpx;
+}
+
+.energy-level-text.excellent { color: #ffd700; }
+.energy-level-text.good { color: #00ff88; }
+.energy-level-text.normal { color: #ff6b9d; }
+.energy-level-text.poor { color: #667eea; }
+
+/* 幸运色 */
+.lucky-color {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.color-block {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 12rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.2);
+}
+
+.color-name {
+  font-size: 28rpx;
+  color: #fff;
+}
+
+/* 语录 */
+.quote-item {
+  padding: 24rpx 0;
+  border-top: 1rpx solid rgba(255, 255, 255, 0.1);
+}
+
+.quote-icon {
+  font-size: 64rpx;
+  color: rgba(255, 255, 255, 0.3);
+  line-height: 1;
+  font-family: serif;
+}
+
+.quote-text {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.9);
+  font-style: italic;
+  line-height: 1.6;
+  text-align: center;
+  margin-top: 8rpx;
+}
+
+/* 按钮 */
+.btn-shake {
+  margin-top: 60rpx;
+  padding: 24rpx 60rpx;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 50rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.2);
+  z-index: 1;
+}
+
+.btn-shake text {
+  font-size: 28rpx;
+  color: #fff;
+}
+
+.btn-shake:active {
+  transform: scale(0.95);
+}
+
+.btn-retry {
+  margin-top: 32rpx;
+  padding: 16rpx 40rpx;
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.5);
+  z-index: 1;
+}
+
+/* 提示 */
+.tip {
+  margin-top: 24rpx;
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.4);
+  z-index: 1;
+}

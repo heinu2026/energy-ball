@@ -1,0 +1,69 @@
+<view class="container">
+  <!-- 背景星星 -->
+  <view class="stars">
+    <view class="star" wx:for="{{stars}}" wx:key="index" style="left: {{item.x}}%; top: {{item.y}}%; opacity: {{item.opacity}}; animation-delay: {{item.delay}}s;"></view>
+  </view>
+
+  <!-- 标题 -->
+  <view class="title">今日能量球</view>
+  <view class="subtitle">{{dateStr}}</view>
+
+  <!-- 能量球 -->
+  <view class="energy-ball-wrapper" bindtap="shakeEnergy">
+    <view class="energy-ball {{result ? 'active' : ''}} {{energyLevel}}">
+      <view class="energy-inner">
+        <view class="energy-core"></view>
+        <view class="energy-ring ring-1"></view>
+        <view class="energy-ring ring-2"></view>
+        <view class="energy-ring ring-3"></view>
+      </view>
+    </view>
+    <view class="energy-ball-glow {{energyLevel}}"></view>
+  </view>
+
+  <!-- 结果展示 -->
+  <view class="result" wx:if="{{result}}">
+    <view class="result-card fade-in">
+      <!-- 运势指数 -->
+      <view class="result-item">
+        <view class="result-label">今日运势</view>
+        <view class="energy-ring-progress">
+          <svg viewBox="0 0 100 100">
+            <circle class="progress-bg" cx="50" cy="50" r="45"/>
+            <circle class="progress-value {{energyLevel}}" cx="50" cy="50" r="45" 
+              stroke-dasharray="{{result.energy * 2.83}} 283"/>
+          </svg>
+          <text class="progress-text">{{result.energy}}</text>
+        </view>
+        <view class="energy-level-text {{energyLevel}}">{{result.levelText}}</view>
+      </view>
+
+      <!-- 幸运色 -->
+      <view class="result-item">
+        <view class="result-label">幸运色</view>
+        <view class="lucky-color">
+          <view class="color-block" style="background: {{result.luckyColor.value}};"></view>
+          <text class="color-name">{{result.luckyColor.name}}</text>
+        </view>
+      </view>
+
+      <!-- 语录 -->
+      <view class="result-item quote-item">
+        <view class="quote-icon">"</view>
+        <text class="quote-text">{{result.quote}}</text>
+      </view>
+    </view>
+
+    <view class="btn-retry" bindtap="resetTest">
+      明日再来~
+    </view>
+  </view>
+
+  <!-- 测试按钮 -->
+  <view class="btn-shake" wx:if="{{!result}}" bindtap="shakeEnergy">
+    <text>摇一摇今日运势</text>
+  </view>
+
+  <!-- 提示文字 -->
+  <view class="tip" wx:if="{{!result}}">或点击能量球</view>
+</view>
